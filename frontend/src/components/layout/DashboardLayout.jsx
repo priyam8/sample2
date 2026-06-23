@@ -17,10 +17,10 @@ export default function DashboardLayout() {
                 >
                     <Outlet />
                 </main>
-                <footer className="px-4 sm:px-6 lg:px-10 pb-8 pt-4 text-[11px] uppercase tracking-[0.2em] text-zinc-600 max-w-[1600px] mx-auto">
-                    <div className="border-t border-zinc-900 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+                <footer className="px-4 sm:px-6 lg:px-10 pb-8 pt-4 text-[11px] uppercase tracking-[0.2em] text-zinc-400 max-w-[1600px] mx-auto">
+                    <div className="border-t border-zinc-200 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                         <span>VOLT/COMMERCE — Operator Console v2.4</span>
-                        <span className="font-mono text-zinc-700">
+                        <span className="font-mono text-zinc-400">
                             uptime · 312d 04h 21m · region us-east-1
                         </span>
                     </div>

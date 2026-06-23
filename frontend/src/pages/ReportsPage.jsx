@@ -47,9 +47,9 @@ const TYPE_ICON = {
 };
 
 const TYPE_COLOR = {
-    pdf: "text-rose-400 bg-rose-500/10 border-rose-500/20",
-    xlsx: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
-    csv: "text-volt bg-volt/10 border-volt/20",
+    pdf: "text-rose-600 bg-rose-50 border-rose-200",
+    xlsx: "text-emerald-700 bg-emerald-50 border-emerald-200",
+    csv: "text-lime-700 bg-lime-50 border-lime-200",
 };
 
 export default function ReportsPage() {
@@ -60,7 +60,7 @@ export default function ReportsPage() {
                     <div className="text-[11px] uppercase tracking-[0.22em] text-zinc-500 font-bold mb-1.5">
                         Reports
                     </div>
-                    <h1 className="font-display text-3xl font-bold tracking-tight text-zinc-50">
+                    <h1 className="font-display text-3xl font-bold tracking-tight text-zinc-900">
                         Generated reports
                     </h1>
                     <p className="text-[13px] text-zinc-500 mt-1.5">
@@ -69,7 +69,7 @@ export default function ReportsPage() {
                     </p>
                 </div>
                 <button
-                    className="h-9 px-3.5 inline-flex items-center gap-1.5 rounded-lg bg-volt hover:bg-volt-300 text-zinc-950 font-semibold text-[12.5px] transition-all hover:shadow-[0_0_18px_-4px_rgba(204,255,0,0.55)]"
+                    className="h-9 px-3.5 inline-flex items-center gap-1.5 rounded-lg bg-volt hover:bg-lime-300 text-zinc-950 font-semibold text-[12.5px] transition-all hover:shadow-[0_4px_18px_-4px_rgba(132,204,22,0.55)] ring-1 ring-lime-300/60"
                     onClick={() => toast.success("Report queued for export")}
                     data-testid="reports-generate"
                 >
@@ -87,7 +87,7 @@ export default function ReportsPage() {
                     return (
                         <div
                             key={r.id}
-                            className="group rounded-2xl border border-zinc-900 bg-zinc-950 p-5 hover:border-zinc-800 hover:-translate-y-0.5 transition-all"
+                            className="group rounded-2xl border border-zinc-200 bg-white p-5 hover:border-zinc-300 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-12px_rgba(24,24,27,0.1)] transition-all"
                             data-testid={`report-card-${r.id}`}
                         >
                             <div className="flex items-start justify-between">
@@ -96,14 +96,14 @@ export default function ReportsPage() {
                                 >
                                     <Icon className="h-4.5 w-4.5" />
                                 </div>
-                                <span className="text-[10px] uppercase tracking-wider font-bold text-volt">
+                                <span className="text-[10px] uppercase tracking-wider font-bold text-lime-700">
                                     {r.delta}
                                 </span>
                             </div>
-                            <h3 className="font-display text-lg font-bold tracking-tight text-zinc-50 mt-4 leading-snug">
+                            <h3 className="font-display text-lg font-bold tracking-tight text-zinc-900 mt-4 leading-snug">
                                 {r.title}
                             </h3>
-                            <p className="text-[12.5px] text-zinc-400 mt-1.5 leading-relaxed">
+                            <p className="text-[12.5px] text-zinc-600 mt-1.5 leading-relaxed">
                                 {r.desc}
                             </p>
                             <div className="mt-5 flex items-center justify-between">
@@ -111,7 +111,7 @@ export default function ReportsPage() {
                                     {r.date} · {r.size}
                                 </div>
                                 <button
-                                    className="inline-flex items-center gap-1.5 text-[12px] font-medium text-zinc-300 hover:text-volt transition-colors"
+                                    className="inline-flex items-center gap-1.5 text-[12px] font-medium text-zinc-700 hover:text-lime-700 transition-colors"
                                     onClick={() =>
                                         toast.success(
                                             `Downloading ${r.title}.${r.type}`
@@ -128,15 +128,14 @@ export default function ReportsPage() {
                 })}
             </div>
 
-            {/* Scheduled */}
             <div
-                className="rounded-2xl border border-zinc-900 bg-zinc-950 p-5 sm:p-6"
+                className="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6"
                 data-testid="scheduled-reports"
             >
                 <div className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 font-bold mb-1">
                     Scheduled
                 </div>
-                <h3 className="font-display text-lg font-bold tracking-tight text-zinc-50 mb-5">
+                <h3 className="font-display text-lg font-bold tracking-tight text-zinc-900 mb-5">
                     Up next
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -156,10 +155,10 @@ export default function ReportsPage() {
                     ].map((s) => (
                         <div
                             key={s.t}
-                            className="rounded-xl border border-zinc-900 bg-zinc-950/40 p-4 hover:border-zinc-800 transition-colors"
+                            className="rounded-xl border border-zinc-200 bg-zinc-50/60 p-4 hover:border-zinc-300 hover:bg-white transition-colors"
                         >
                             <div
-                                className="text-[13px] font-medium text-zinc-100"
+                                className="text-[13px] font-medium text-zinc-900"
                                 dangerouslySetInnerHTML={{ __html: s.t }}
                             />
                             <div className="text-[11px] font-mono text-zinc-500 mt-1">

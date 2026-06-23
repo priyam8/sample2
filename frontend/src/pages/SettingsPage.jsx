@@ -33,7 +33,7 @@ export default function SettingsPage() {
                 <div className="text-[11px] uppercase tracking-[0.22em] text-zinc-500 font-bold mb-1.5">
                     Settings
                 </div>
-                <h1 className="font-display text-3xl font-bold tracking-tight text-zinc-50">
+                <h1 className="font-display text-3xl font-bold tracking-tight text-zinc-900">
                     Workspace preferences
                 </h1>
                 <p className="text-[13px] text-zinc-500 mt-1.5">
@@ -44,7 +44,7 @@ export default function SettingsPage() {
             <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-6">
                 {/* Side nav */}
                 <nav
-                    className="rounded-2xl border border-zinc-900 bg-zinc-950 p-2 self-start"
+                    className="rounded-2xl border border-zinc-200 bg-white p-2 self-start"
                     data-testid="settings-nav"
                 >
                     {SECTIONS.map(({ id, label, icon: Icon }) => (
@@ -54,12 +54,12 @@ export default function SettingsPage() {
                             data-testid={`settings-tab-${id}`}
                             className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] font-medium transition-all ${
                                 section === id
-                                    ? "bg-zinc-900 text-zinc-50"
-                                    : "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900/50"
+                                    ? "bg-zinc-100 text-zinc-900"
+                                    : "text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50"
                             }`}
                         >
                             <Icon
-                                className={`h-4 w-4 ${section === id ? "text-volt" : "text-zinc-500"}`}
+                                className={`h-4 w-4 ${section === id ? "text-lime-600" : "text-zinc-400"}`}
                             />
                             {label}
                         </button>
@@ -70,18 +70,18 @@ export default function SettingsPage() {
                 <div className="space-y-5">
                     {section === "profile" && (
                         <div
-                            className="rounded-2xl border border-zinc-900 bg-zinc-950 p-6"
+                            className="rounded-2xl border border-zinc-200 bg-white p-6"
                             data-testid="settings-profile"
                         >
                             <div className="flex items-center gap-4 mb-6">
-                                <Avatar className="h-16 w-16 ring-2 ring-zinc-800">
+                                <Avatar className="h-16 w-16 ring-2 ring-zinc-200">
                                     <AvatarImage src="https://images.pexels.com/photos/31869537/pexels-photo-31869537.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=200&w=200" />
                                     <AvatarFallback className="bg-volt text-zinc-950 font-bold">
                                         EM
                                     </AvatarFallback>
                                 </Avatar>
                                 <div>
-                                    <div className="font-display text-lg font-bold text-zinc-50">
+                                    <div className="font-display text-lg font-bold text-zinc-900">
                                         Elena Markov
                                     </div>
                                     <div className="text-[12px] text-zinc-500">
@@ -90,7 +90,7 @@ export default function SettingsPage() {
                                 </div>
                                 <Button
                                     variant="outline"
-                                    className="ml-auto border-zinc-800 bg-zinc-950 hover:bg-zinc-900 text-zinc-200 hover:text-volt hover:border-volt/30"
+                                    className="ml-auto border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-700 hover:text-lime-700 hover:border-lime-300"
                                     data-testid="settings-upload-photo"
                                 >
                                     Replace photo
@@ -103,7 +103,7 @@ export default function SettingsPage() {
                                     </Label>
                                     <Input
                                         defaultValue="Elena"
-                                        className="bg-zinc-950 border-zinc-800 focus-visible:ring-1 focus-visible:ring-volt focus-visible:border-volt/50 text-zinc-100"
+                                        className="bg-zinc-50 border-zinc-200 focus-visible:ring-1 focus-visible:ring-lime-500 focus-visible:border-lime-400 text-zinc-900"
                                         data-testid="settings-first-name"
                                     />
                                 </div>
@@ -113,7 +113,7 @@ export default function SettingsPage() {
                                     </Label>
                                     <Input
                                         defaultValue="Markov"
-                                        className="bg-zinc-950 border-zinc-800 focus-visible:ring-1 focus-visible:ring-volt focus-visible:border-volt/50 text-zinc-100"
+                                        className="bg-zinc-50 border-zinc-200 focus-visible:ring-1 focus-visible:ring-lime-500 focus-visible:border-lime-400 text-zinc-900"
                                         data-testid="settings-last-name"
                                     />
                                 </div>
@@ -123,7 +123,7 @@ export default function SettingsPage() {
                                     </Label>
                                     <Input
                                         defaultValue="elena@hoistvine.co"
-                                        className="bg-zinc-950 border-zinc-800 focus-visible:ring-1 focus-visible:ring-volt focus-visible:border-volt/50 text-zinc-100"
+                                        className="bg-zinc-50 border-zinc-200 focus-visible:ring-1 focus-visible:ring-lime-500 focus-visible:border-lime-400 text-zinc-900"
                                         data-testid="settings-email"
                                     />
                                 </div>
@@ -133,7 +133,7 @@ export default function SettingsPage() {
                                     </Label>
                                     <Input
                                         defaultValue="Building thoughtful homewares from Lisbon."
-                                        className="bg-zinc-950 border-zinc-800 focus-visible:ring-1 focus-visible:ring-volt focus-visible:border-volt/50 text-zinc-100"
+                                        className="bg-zinc-50 border-zinc-200 focus-visible:ring-1 focus-visible:ring-lime-500 focus-visible:border-lime-400 text-zinc-900"
                                         data-testid="settings-bio"
                                     />
                                 </div>
@@ -143,7 +143,7 @@ export default function SettingsPage() {
                                     onClick={() =>
                                         toast.success("Profile updated")
                                     }
-                                    className="bg-volt hover:bg-volt-300 text-zinc-950 font-semibold transition-all hover:shadow-[0_0_18px_-4px_rgba(204,255,0,0.55)]"
+                                    className="bg-volt hover:bg-lime-300 text-zinc-950 font-semibold transition-all hover:shadow-[0_4px_18px_-4px_rgba(132,204,22,0.55)] ring-1 ring-lime-300/60"
                                     data-testid="settings-save-profile"
                                 >
                                     Save changes
@@ -154,10 +154,10 @@ export default function SettingsPage() {
 
                     {section === "notifications" && (
                         <div
-                            className="rounded-2xl border border-zinc-900 bg-zinc-950 p-6 space-y-4"
+                            className="rounded-2xl border border-zinc-200 bg-white p-6 space-y-4"
                             data-testid="settings-notifications"
                         >
-                            <h3 className="font-display text-lg font-bold text-zinc-50">
+                            <h3 className="font-display text-lg font-bold text-zinc-900">
                                 Notification preferences
                             </h3>
                             {[
@@ -184,10 +184,10 @@ export default function SettingsPage() {
                             ].map((opt) => (
                                 <div
                                     key={opt.key}
-                                    className="flex items-center justify-between gap-4 py-3 border-b border-zinc-900 last:border-0"
+                                    className="flex items-center justify-between gap-4 py-3 border-b border-zinc-100 last:border-0"
                                 >
                                     <div>
-                                        <div className="text-[13.5px] font-medium text-zinc-100">
+                                        <div className="text-[13.5px] font-medium text-zinc-900">
                                             {opt.title}
                                         </div>
                                         <div className="text-[12px] text-zinc-500 mt-0.5">
@@ -215,7 +215,7 @@ export default function SettingsPage() {
 
                     {section === "billing" && (
                         <div
-                            className="rounded-2xl border border-zinc-900 bg-zinc-950 p-6"
+                            className="rounded-2xl border border-zinc-200 bg-white p-6"
                             data-testid="settings-billing"
                         >
                             <div className="flex items-start justify-between mb-6">
@@ -223,23 +223,23 @@ export default function SettingsPage() {
                                     <div className="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold">
                                         Current plan
                                     </div>
-                                    <h3 className="font-display text-2xl font-bold text-zinc-50 mt-1">
+                                    <h3 className="font-display text-2xl font-bold text-zinc-900 mt-1">
                                         Pro · $149/mo
                                     </h3>
                                     <p className="text-[12px] text-zinc-500 mt-1">
                                         Up to 25,000 orders / month · 4 stores
                                     </p>
                                 </div>
-                                <span className="inline-flex items-center rounded-full bg-volt/10 px-2.5 py-0.5 text-[11px] font-semibold text-volt border border-volt/20">
+                                <span className="inline-flex items-center rounded-full bg-lime-100 px-2.5 py-0.5 text-[11px] font-semibold text-lime-700 border border-lime-200">
                                     Active
                                 </span>
                             </div>
 
-                            <div className="rounded-xl border border-zinc-900 bg-zinc-950/40 p-4 flex items-center gap-4">
-                                <div className="h-9 w-12 rounded-md bg-gradient-to-br from-zinc-800 to-zinc-700 flex items-center justify-center text-[10px] font-bold text-zinc-300">
+                            <div className="rounded-xl border border-zinc-200 bg-zinc-50/60 p-4 flex items-center gap-4">
+                                <div className="h-9 w-12 rounded-md bg-gradient-to-br from-zinc-800 to-zinc-700 flex items-center justify-center text-[10px] font-bold text-zinc-100">
                                     VISA
                                 </div>
-                                <div className="text-[13px] text-zinc-100">
+                                <div className="text-[13px] text-zinc-900">
                                     •••• 4242
                                     <div className="text-[11px] text-zinc-500">
                                         Expires 08/2028 · Default
@@ -247,7 +247,7 @@ export default function SettingsPage() {
                                 </div>
                                 <Button
                                     variant="outline"
-                                    className="ml-auto border-zinc-800 bg-zinc-950 hover:bg-zinc-900 text-zinc-200 hover:text-volt hover:border-volt/30"
+                                    className="ml-auto border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-700 hover:text-lime-700 hover:border-lime-300"
                                     data-testid="settings-update-card"
                                 >
                                     Update
@@ -258,10 +258,10 @@ export default function SettingsPage() {
 
                     {section === "store" && (
                         <div
-                            className="rounded-2xl border border-zinc-900 bg-zinc-950 p-6 space-y-4"
+                            className="rounded-2xl border border-zinc-200 bg-white p-6 space-y-4"
                             data-testid="settings-store"
                         >
-                            <h3 className="font-display text-lg font-bold text-zinc-50">
+                            <h3 className="font-display text-lg font-bold text-zinc-900">
                                 Store configuration
                             </h3>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -271,7 +271,7 @@ export default function SettingsPage() {
                                     </Label>
                                     <Input
                                         defaultValue="Hoist &amp; Vine"
-                                        className="bg-zinc-950 border-zinc-800 focus-visible:ring-1 focus-visible:ring-volt focus-visible:border-volt/50 text-zinc-100"
+                                        className="bg-zinc-50 border-zinc-200 focus-visible:ring-1 focus-visible:ring-lime-500 focus-visible:border-lime-400 text-zinc-900"
                                     />
                                 </div>
                                 <div className="space-y-1.5">
@@ -280,7 +280,7 @@ export default function SettingsPage() {
                                     </Label>
                                     <Input
                                         defaultValue="USD"
-                                        className="bg-zinc-950 border-zinc-800 focus-visible:ring-1 focus-visible:ring-volt focus-visible:border-volt/50 text-zinc-100"
+                                        className="bg-zinc-50 border-zinc-200 focus-visible:ring-1 focus-visible:ring-lime-500 focus-visible:border-lime-400 text-zinc-900"
                                     />
                                 </div>
                                 <div className="space-y-1.5">
@@ -289,7 +289,7 @@ export default function SettingsPage() {
                                     </Label>
                                     <Input
                                         defaultValue="Europe/Lisbon"
-                                        className="bg-zinc-950 border-zinc-800 focus-visible:ring-1 focus-visible:ring-volt focus-visible:border-volt/50 text-zinc-100"
+                                        className="bg-zinc-50 border-zinc-200 focus-visible:ring-1 focus-visible:ring-lime-500 focus-visible:border-lime-400 text-zinc-900"
                                     />
                                 </div>
                                 <div className="space-y-1.5">
@@ -298,7 +298,7 @@ export default function SettingsPage() {
                                     </Label>
                                     <Input
                                         defaultValue="hi@hoistvine.co"
-                                        className="bg-zinc-950 border-zinc-800 focus-visible:ring-1 focus-visible:ring-volt focus-visible:border-volt/50 text-zinc-100"
+                                        className="bg-zinc-50 border-zinc-200 focus-visible:ring-1 focus-visible:ring-lime-500 focus-visible:border-lime-400 text-zinc-900"
                                     />
                                 </div>
                             </div>

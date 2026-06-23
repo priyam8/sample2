@@ -4,7 +4,7 @@ export default function TrafficSources() {
     const total = TRAFFIC_SOURCES.reduce((s, t) => s + t.value, 0);
     return (
         <div
-            className="rounded-2xl border border-zinc-900 bg-zinc-950 p-5 sm:p-6"
+            className="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6"
             data-testid="traffic-sources"
         >
             <div className="flex items-center justify-between mb-5">
@@ -12,7 +12,7 @@ export default function TrafficSources() {
                     <div className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 font-bold">
                         Acquisition
                     </div>
-                    <h3 className="font-display text-lg font-bold tracking-tight text-zinc-50 mt-0.5">
+                    <h3 className="font-display text-lg font-bold tracking-tight text-zinc-900 mt-0.5">
                         Traffic sources
                     </h3>
                 </div>
@@ -32,21 +32,21 @@ export default function TrafficSources() {
                                         className="h-2 w-2 rounded-full"
                                         style={{ background: src.color }}
                                     />
-                                    <span className="text-[12.5px] text-zinc-300">
+                                    <span className="text-[12.5px] text-zinc-700">
                                         {src.name}
                                     </span>
                                 </div>
-                                <div className="text-[12px] font-display font-bold text-zinc-100 tabular-nums">
+                                <div className="text-[12px] font-display font-bold text-zinc-900 tabular-nums">
                                     {pct.toFixed(1)}%
                                 </div>
                             </div>
-                            <div className="h-1.5 w-full rounded-full bg-zinc-900 overflow-hidden">
+                            <div className="h-1.5 w-full rounded-full bg-zinc-100 overflow-hidden">
                                 <div
                                     className="h-full rounded-full transition-all duration-700"
                                     style={{
                                         width: `${pct}%`,
                                         background: src.color,
-                                        boxShadow: `0 0 12px ${src.color}40`,
+                                        boxShadow: `0 0 10px ${src.color}40`,
                                     }}
                                 />
                             </div>

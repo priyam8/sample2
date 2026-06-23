@@ -22,7 +22,7 @@ function PageHeader() {
                 <div className="text-[11px] uppercase tracking-[0.22em] text-zinc-500 font-bold mb-1.5">
                     {formatted}
                 </div>
-                <h1 className="font-display text-3xl md:text-[34px] font-bold tracking-tight text-zinc-50">
+                <h1 className="font-display text-3xl md:text-[34px] font-bold tracking-tight text-zinc-900">
                     Good morning, Elena.
                 </h1>
                 <p className="text-[13px] text-zinc-500 mt-1.5">
@@ -31,7 +31,7 @@ function PageHeader() {
                 </p>
             </div>
             <div className="flex items-center gap-2 text-[11px] font-mono text-zinc-500">
-                <span className="h-1.5 w-1.5 rounded-full bg-volt animate-pulse" />
+                <span className="h-1.5 w-1.5 rounded-full bg-lime-500 animate-pulse" />
                 Live · synced 4s ago
             </div>
         </div>

@@ -30,13 +30,13 @@ function App() {
                 </Routes>
             </BrowserRouter>
             <Toaster
-                theme="dark"
+                theme="light"
                 position="bottom-right"
                 toastOptions={{
                     style: {
-                        background: "#0a0a0a",
-                        border: "1px solid #262626",
-                        color: "#fafafa",
+                        background: "#ffffff",
+                        border: "1px solid #e4e4e7",
+                        color: "#18181b",
                     },
                 }}
             />

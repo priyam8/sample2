@@ -19,7 +19,7 @@ import { Sparkles, Filter, Download } from "lucide-react";
 function CustomTooltip({ active, payload, label }) {
     if (!active || !payload || !payload.length) return null;
     return (
-        <div className="rounded-lg border border-zinc-800 bg-zinc-950/95 backdrop-blur px-3.5 py-2.5 shadow-xl">
+        <div className="rounded-lg border border-zinc-200 bg-white/95 backdrop-blur px-3.5 py-2.5 shadow-lg">
             <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-500 mb-1">
                 {label}
             </div>
@@ -29,10 +29,10 @@ function CustomTooltip({ active, payload, label }) {
                         className="h-2 w-2 rounded-full"
                         style={{ background: p.color }}
                     />
-                    <span className="text-zinc-400 capitalize">
+                    <span className="text-zinc-600 capitalize">
                         {p.dataKey}
                     </span>
-                    <span className="ml-auto font-display font-bold text-zinc-50 tabular-nums">
+                    <span className="ml-auto font-display font-bold text-zinc-900 tabular-nums">
                         {p.value.toLocaleString()}
                     </span>
                 </div>
@@ -64,7 +64,7 @@ export default function AnalyticsPage() {
                     <div className="text-[11px] uppercase tracking-[0.22em] text-zinc-500 font-bold mb-1.5">
                         Analytics
                     </div>
-                    <h1 className="font-display text-3xl font-bold tracking-tight text-zinc-50">
+                    <h1 className="font-display text-3xl font-bold tracking-tight text-zinc-900">
                         Performance &amp; cohorts
                     </h1>
                     <p className="text-[13px] text-zinc-500 mt-1.5">
@@ -74,14 +74,14 @@ export default function AnalyticsPage() {
                 </div>
                 <div className="flex items-center gap-2">
                     <button
-                        className="h-9 px-3 inline-flex items-center gap-1.5 rounded-lg border border-zinc-900 bg-zinc-950 text-[12.5px] text-zinc-300 hover:border-zinc-800 hover:text-zinc-100 transition-colors"
+                        className="h-9 px-3 inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white text-[12.5px] text-zinc-700 hover:border-zinc-300 hover:text-zinc-900 transition-colors"
                         data-testid="analytics-filter"
                     >
                         <Filter className="h-3.5 w-3.5" />
                         Filters
                     </button>
                     <button
-                        className="h-9 px-3 inline-flex items-center gap-1.5 rounded-lg bg-volt hover:bg-volt-300 text-zinc-950 font-semibold text-[12.5px] transition-all hover:shadow-[0_0_18px_-4px_rgba(204,255,0,0.55)]"
+                        className="h-9 px-3 inline-flex items-center gap-1.5 rounded-lg bg-volt hover:bg-lime-300 text-zinc-950 font-semibold text-[12.5px] transition-all hover:shadow-[0_4px_18px_-4px_rgba(132,204,22,0.55)] ring-1 ring-lime-300/60"
                         data-testid="analytics-export"
                     >
                         <Download className="h-3.5 w-3.5" strokeWidth={2.5} />
@@ -98,7 +98,7 @@ export default function AnalyticsPage() {
 
             {/* Revenue + Orders bar chart */}
             <div
-                className="rounded-2xl border border-zinc-900 bg-zinc-950 p-5 sm:p-6"
+                className="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6"
                 data-testid="orders-bar-chart"
             >
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-5">
@@ -107,15 +107,15 @@ export default function AnalyticsPage() {
                             <span className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 font-bold">
                                 Orders volume
                             </span>
-                            <Sparkles className="h-3 w-3 text-volt" />
+                            <Sparkles className="h-3 w-3 text-lime-600" />
                         </div>
-                        <h3 className="font-display text-xl font-bold tracking-tight text-zinc-50 mt-1">
+                        <h3 className="font-display text-xl font-bold tracking-tight text-zinc-900 mt-1">
                             {range === "weekly"
                                 ? "Last 7 days"
                                 : "Last 12 months"}
                         </h3>
                     </div>
-                    <div className="inline-flex items-center gap-1 rounded-lg border border-zinc-900 bg-zinc-950 p-1">
+                    <div className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-zinc-50 p-1">
                         {[
                             { key: "weekly", label: "Weekly" },
                             { key: "monthly", label: "Monthly" },
@@ -126,8 +126,8 @@ export default function AnalyticsPage() {
                                 onClick={() => setRange(r.key)}
                                 className={`px-3.5 py-1.5 text-[12px] font-medium rounded-md transition-all ${
                                     range === r.key
-                                        ? "bg-zinc-900 text-zinc-50 shadow-[inset_0_0_0_1px_rgba(204,255,0,0.25)]"
-                                        : "text-zinc-500 hover:text-zinc-200"
+                                        ? "bg-white text-zinc-900 shadow-sm ring-1 ring-zinc-200"
+                                        : "text-zinc-500 hover:text-zinc-900"
                                 }`}
                             >
                                 {r.label}
@@ -142,7 +142,7 @@ export default function AnalyticsPage() {
                             margin={{ top: 10, right: 12, left: 0, bottom: 0 }}
                         >
                             <CartesianGrid
-                                stroke="#18181b"
+                                stroke="#e4e4e7"
                                 strokeDasharray="3 6"
                                 vertical={false}
                             />
@@ -156,12 +156,12 @@ export default function AnalyticsPage() {
                             <YAxis
                                 axisLine={false}
                                 tickLine={false}
-                                tick={{ fill: "#52525b", fontSize: 11 }}
+                                tick={{ fill: "#a1a1aa", fontSize: 11 }}
                                 width={48}
                             />
                             <Tooltip
                                 content={<CustomTooltip />}
-                                cursor={{ fill: "rgba(204,255,0,0.05)" }}
+                                cursor={{ fill: "rgba(132,204,22,0.08)" }}
                             />
                             <Bar
                                 dataKey="orders"
@@ -174,7 +174,7 @@ export default function AnalyticsPage() {
                                         fill={
                                             i === data.length - 1
                                                 ? "#CCFF00"
-                                                : "#3f3f46"
+                                                : "#e4e4e7"
                                         }
                                     />
                                 ))}
@@ -186,7 +186,7 @@ export default function AnalyticsPage() {
 
             {/* Cohorts */}
             <div
-                className="rounded-2xl border border-zinc-900 bg-zinc-950 p-5 sm:p-6"
+                className="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6"
                 data-testid="cohort-chart"
             >
                 <div className="flex items-center justify-between mb-5">
@@ -194,7 +194,7 @@ export default function AnalyticsPage() {
                         <div className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 font-bold">
                             Retention
                         </div>
-                        <h3 className="font-display text-xl font-bold tracking-tight text-zinc-50 mt-1">
+                        <h3 className="font-display text-xl font-bold tracking-tight text-zinc-900 mt-1">
                             Cohort movement · last 6 weeks
                         </h3>
                     </div>
@@ -206,7 +206,7 @@ export default function AnalyticsPage() {
                             margin={{ top: 10, right: 12, left: 0, bottom: 0 }}
                         >
                             <CartesianGrid
-                                stroke="#18181b"
+                                stroke="#e4e4e7"
                                 strokeDasharray="3 6"
                                 vertical={false}
                             />
@@ -220,21 +220,21 @@ export default function AnalyticsPage() {
                             <YAxis
                                 axisLine={false}
                                 tickLine={false}
-                                tick={{ fill: "#52525b", fontSize: 11 }}
+                                tick={{ fill: "#a1a1aa", fontSize: 11 }}
                                 width={48}
                             />
                             <Tooltip
                                 content={<CustomTooltip />}
                                 cursor={{
-                                    stroke: "#CCFF00",
-                                    strokeOpacity: 0.25,
+                                    stroke: "#65a30d",
+                                    strokeOpacity: 0.35,
                                     strokeDasharray: "3 4",
                                 }}
                             />
                             <Legend
                                 wrapperStyle={{
                                     fontSize: 11,
-                                    color: "#a1a1aa",
+                                    color: "#52525b",
                                     paddingTop: 8,
                                 }}
                                 iconType="circle"
@@ -242,7 +242,7 @@ export default function AnalyticsPage() {
                             <Line
                                 type="monotone"
                                 dataKey="new"
-                                stroke="#CCFF00"
+                                stroke="#65a30d"
                                 strokeWidth={2.25}
                                 dot={false}
                                 activeDot={{ r: 5 }}
@@ -250,7 +250,7 @@ export default function AnalyticsPage() {
                             <Line
                                 type="monotone"
                                 dataKey="returning"
-                                stroke="#34d399"
+                                stroke="#0ea5e9"
                                 strokeWidth={2}
                                 dot={false}
                                 activeDot={{ r: 5 }}
@@ -258,7 +258,7 @@ export default function AnalyticsPage() {
                             <Line
                                 type="monotone"
                                 dataKey="churn"
-                                stroke="#fb7185"
+                                stroke="#e11d48"
                                 strokeWidth={2}
                                 strokeDasharray="4 4"
                                 dot={false}

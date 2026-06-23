@@ -199,11 +199,11 @@ export const SYSTEM_SERVICES = [
 ];
 
 export const TRAFFIC_SOURCES = [
-    { name: "Direct", value: 38, color: "#CCFF00" },
-    { name: "Organic Search", value: 27, color: "#34d399" },
+    { name: "Direct", value: 38, color: "#84cc16" },
+    { name: "Organic Search", value: 27, color: "#10b981" },
     { name: "Social", value: 18, color: "#f59e0b" },
-    { name: "Referral", value: 11, color: "#a78bfa" },
-    { name: "Email", value: 6, color: "#f472b6" },
+    { name: "Referral", value: 11, color: "#8b5cf6" },
+    { name: "Email", value: 6, color: "#ec4899" },
 ];
 
 export const NOTIFICATIONS = [

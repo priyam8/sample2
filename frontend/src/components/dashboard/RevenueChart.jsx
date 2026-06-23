@@ -21,15 +21,15 @@ function CustomTooltip({ active, payload, label }) {
     const revenue = payload[0]?.value ?? 0;
     const orders = payload[0]?.payload?.orders ?? 0;
     return (
-        <div className="rounded-lg border border-zinc-800 bg-zinc-950/95 backdrop-blur px-3.5 py-2.5 shadow-xl">
+        <div className="rounded-lg border border-zinc-200 bg-white/95 backdrop-blur px-3.5 py-2.5 shadow-lg">
             <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-500 mb-1">
                 {label}
             </div>
-            <div className="font-display text-lg font-bold text-zinc-50 tabular-nums">
+            <div className="font-display text-lg font-bold text-zinc-900 tabular-nums">
                 ${revenue.toLocaleString()}
             </div>
-            <div className="mt-1 flex items-center gap-2 text-[11px] text-zinc-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-volt" />
+            <div className="mt-1 flex items-center gap-2 text-[11px] text-zinc-600">
+                <span className="h-1.5 w-1.5 rounded-full bg-lime-500" />
                 {orders.toLocaleString()} orders
             </div>
         </div>
@@ -44,7 +44,7 @@ export default function RevenueChart() {
 
     return (
         <div
-            className="rounded-2xl border border-zinc-900 bg-zinc-950 p-5 sm:p-6"
+            className="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6"
             data-testid="revenue-chart"
         >
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
@@ -53,23 +53,23 @@ export default function RevenueChart() {
                         <span className="text-[10px] uppercase tracking-[0.22em] text-zinc-500 font-bold">
                             Performance
                         </span>
-                        <span className="h-1 w-1 rounded-full bg-zinc-700" />
-                        <span className="inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.18em] text-volt font-bold">
+                        <span className="h-1 w-1 rounded-full bg-zinc-300" />
+                        <span className="inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.18em] text-lime-700 font-bold">
                             <Sparkles className="h-3 w-3" />
                             Forecast on
                         </span>
                     </div>
-                    <h3 className="font-display text-xl font-bold tracking-tight text-zinc-50 mt-1">
+                    <h3 className="font-display text-xl font-bold tracking-tight text-zinc-900 mt-1">
                         Revenue overview
                     </h3>
                     <div className="mt-3 flex items-baseline gap-3">
                         <div
-                            className="font-display text-3xl font-bold text-zinc-50 tabular-nums tracking-tight"
+                            className="font-display text-3xl font-bold text-zinc-900 tabular-nums tracking-tight"
                             data-testid="revenue-chart-total"
                         >
                             ${total.toLocaleString()}
                         </div>
-                        <div className="inline-flex items-center gap-1 rounded-full bg-volt/10 px-2 py-0.5 text-[11px] font-semibold text-volt">
+                        <div className="inline-flex items-center gap-1 rounded-full bg-lime-100 px-2 py-0.5 text-[11px] font-semibold text-lime-700">
                             <ArrowUpRight className="h-3 w-3" />
                             {delta}
                         </div>
@@ -77,7 +77,7 @@ export default function RevenueChart() {
                 </div>
 
                 <div
-                    className="inline-flex items-center gap-1 rounded-lg border border-zinc-900 bg-zinc-950 p-1 self-start"
+                    className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-zinc-50 p-1 self-start"
                     data-testid="revenue-chart-range-toggle"
                 >
                     {RANGES.map((r) => (
@@ -87,8 +87,8 @@ export default function RevenueChart() {
                             data-testid={`range-${r.key}`}
                             className={`px-3.5 py-1.5 text-[12px] font-medium rounded-md transition-all ${
                                 range === r.key
-                                    ? "bg-zinc-900 text-zinc-50 shadow-[inset_0_0_0_1px_rgba(204,255,0,0.25)]"
-                                    : "text-zinc-500 hover:text-zinc-200"
+                                    ? "bg-white text-zinc-900 shadow-sm ring-1 ring-zinc-200"
+                                    : "text-zinc-500 hover:text-zinc-900"
                             }`}
                         >
                             {r.label}
@@ -113,7 +113,7 @@ export default function RevenueChart() {
                             >
                                 <stop
                                     offset="0%"
-                                    stopColor="#CCFF00"
+                                    stopColor="#84cc16"
                                     stopOpacity={0.35}
                                 />
                                 <stop
@@ -124,7 +124,7 @@ export default function RevenueChart() {
                             </linearGradient>
                         </defs>
                         <CartesianGrid
-                            stroke="#18181b"
+                            stroke="#e4e4e7"
                             strokeDasharray="3 6"
                             vertical={false}
                         />
@@ -143,7 +143,7 @@ export default function RevenueChart() {
                             axisLine={false}
                             tickLine={false}
                             tick={{
-                                fill: "#52525b",
+                                fill: "#a1a1aa",
                                 fontSize: 11,
                                 fontFamily: "IBM Plex Sans",
                             }}
@@ -155,8 +155,8 @@ export default function RevenueChart() {
                         <Tooltip
                             content={<CustomTooltip />}
                             cursor={{
-                                stroke: "#CCFF00",
-                                strokeOpacity: 0.35,
+                                stroke: "#65a30d",
+                                strokeOpacity: 0.45,
                                 strokeWidth: 1,
                                 strokeDasharray: "3 4",
                             }}
@@ -164,14 +164,14 @@ export default function RevenueChart() {
                         <Area
                             type="monotone"
                             dataKey="revenue"
-                            stroke="#CCFF00"
+                            stroke="#65a30d"
                             strokeWidth={2.25}
                             fill="url(#colorRevenue)"
                             activeDot={{
                                 r: 5,
                                 fill: "#CCFF00",
-                                stroke: "#0a0a0a",
-                                strokeWidth: 3,
+                                stroke: "#65a30d",
+                                strokeWidth: 2,
                             }}
                         />
                     </AreaChart>

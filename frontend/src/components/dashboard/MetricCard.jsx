@@ -15,10 +15,10 @@ function Sparkline({ data, positive = true }) {
         })
         .join(" ");
 
-    const stroke = positive ? "#CCFF00" : "#fb7185";
+    const stroke = positive ? "#65a30d" : "#e11d48";
     const fillStart = positive
-        ? "rgba(204,255,0,0.32)"
-        : "rgba(251,113,133,0.28)";
+        ? "rgba(132,204,22,0.28)"
+        : "rgba(225,29,72,0.22)";
 
     return (
         <svg
@@ -35,7 +35,7 @@ function Sparkline({ data, positive = true }) {
                     y2="1"
                 >
                     <stop offset="0%" stopColor={fillStart} />
-                    <stop offset="100%" stopColor="rgba(0,0,0,0)" />
+                    <stop offset="100%" stopColor="rgba(255,255,255,0)" />
                 </linearGradient>
             </defs>
             <polyline
@@ -59,11 +59,11 @@ export default function MetricCard({ metric }) {
     const positive = metric.trend === "up";
     return (
         <div
-            className="group relative rounded-2xl border border-zinc-900 bg-zinc-950 p-5 transition-all duration-300 hover:border-zinc-800 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)] overflow-hidden"
+            className="group relative rounded-2xl border border-zinc-200 bg-white p-5 transition-all duration-300 hover:border-zinc-300 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-12px_rgba(24,24,27,0.12)] overflow-hidden"
             data-testid={`metric-card-${metric.id}`}
         >
             {/* Subtle accent on hover */}
-            <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-volt/0 to-transparent group-hover:via-volt/60 transition-colors" />
+            <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-volt/0 to-transparent group-hover:via-lime-500/80 transition-colors" />
 
             <div className="flex items-center justify-between">
                 <div className="text-[11px] uppercase tracking-[0.18em] text-zinc-500 font-medium">
@@ -72,8 +72,8 @@ export default function MetricCard({ metric }) {
                 <div
                     className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums ${
                         positive
-                            ? "bg-volt/10 text-volt"
-                            : "bg-rose-500/10 text-rose-400"
+                            ? "bg-lime-100 text-lime-700"
+                            : "bg-rose-50 text-rose-600"
                     }`}
                     data-testid={`metric-card-${metric.id}-delta`}
                 >
@@ -88,7 +88,7 @@ export default function MetricCard({ metric }) {
 
             <div className="mt-3 flex items-baseline gap-2">
                 <div
-                    className="font-display text-3xl md:text-[34px] font-bold tracking-tight text-zinc-50 tabular-nums leading-none"
+                    className="font-display text-3xl md:text-[34px] font-bold tracking-tight text-zinc-900 tabular-nums leading-none"
                     data-testid={`metric-card-${metric.id}-value`}
                 >
                     {metric.value}
