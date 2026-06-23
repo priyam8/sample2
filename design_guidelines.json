@@ -1,0 +1,146 @@
+{
+  "theme_and_archetype": {
+    "theme": "dark",
+    "archetype": "High-Performance Executive (Hybrid of Archetype 2 & 4)",
+    "description": "A godly-level, dark-first e-commerce admin dashboard. It utilizes a near-black canvas, minimal chrome, and a striking high-voltage accent color. Prioritizes data legibility, elite aesthetics, and an executive 'command center' feel."
+  },
+  "typography": {
+    "rules": "Never use generic Inter/Roboto for headings.",
+    "headings": {
+      "family": "Cabinet Grotesk",
+      "weights": ["font-medium", "font-bold", "font-black"],
+      "tracking": "tracking-tight"
+    },
+    "body_and_data": {
+      "family": "IBM Plex Sans",
+      "weights": ["font-normal", "font-medium"],
+      "tracking": "tracking-normal",
+      "features": "tabular-nums for all metric cards and tables"
+    },
+    "scale": {
+      "h1": "text-3xl md:text-4xl font-bold tracking-tight",
+      "h2": "text-xl md:text-2xl font-bold tracking-tight",
+      "h3": "text-lg font-medium",
+      "body": "text-sm text-zinc-400",
+      "overline": "text-xs font-bold uppercase tracking-[0.2em] text-zinc-500",
+      "metric_value": "text-3xl md:text-4xl font-bold tracking-tighter text-zinc-50"
+    }
+  },
+  "color_system": {
+    "background": {
+      "app": "bg-zinc-950",
+      "sidebar": "bg-zinc-950",
+      "header": "bg-zinc-950/80 backdrop-blur-xl",
+      "card": "bg-zinc-900/40",
+      "card_hover": "hover:bg-zinc-900/80"
+    },
+    "accent": {
+      "primary": "text-lime-400",
+      "bg": "bg-lime-400",
+      "border": "border-lime-400/50",
+      "subtle_bg": "bg-lime-400/10",
+      "chart_line": "#A3E635",
+      "chart_fill_start": "rgba(163, 230, 53, 0.2)",
+      "chart_fill_end": "rgba(163, 230, 53, 0)"
+    },
+    "status": {
+      "operational_dot": "bg-emerald-400",
+      "operational_bg": "bg-emerald-400/10",
+      "operational_border": "border-emerald-400/20",
+      "operational_text": "text-emerald-400",
+      "warning": "text-amber-400",
+      "error": "text-rose-500"
+    },
+    "text": {
+      "primary": "text-zinc-50",
+      "secondary": "text-zinc-400",
+      "muted": "text-zinc-500",
+      "inverse": "text-zinc-950"
+    },
+    "border": {
+      "default": "border-zinc-800",
+      "light": "border-zinc-800/50"
+    }
+  },
+  "layout_and_spacing": {
+    "strategy": "The 'Control Room' Grid. Dense, correlated data, strict hierarchy. Use geometric alignment and 1px borders to separate sections.",
+    "app_structure": "Flex row. Sidebar fixed left (w-64), main content flex-1 with left margin (ml-64).",
+    "main_content_padding": "p-6 md:p-8 space-y-8",
+    "grid_metrics": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4",
+    "grid_charts_tables": "grid grid-cols-1 lg:grid-cols-3 gap-6 (Chart col-span-2, Top Products col-span-1)"
+  },
+  "components": {
+    "sidebar": {
+      "layout": "Fixed left, w-64, h-screen, border-r border-zinc-800 bg-zinc-950 flex flex-col py-6 px-4",
+      "brand": "Flex items-center gap-3 mb-10 px-2. Logo icon in lime-400, text in Cabinet Grotesk text-xl text-zinc-50.",
+      "nav_items": "Flex flex-col gap-1",
+      "nav_link_default": "flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium text-zinc-400 hover:text-zinc-50 hover:bg-zinc-900 transition-all",
+      "nav_link_active": "flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-bold text-lime-400 bg-lime-400/10 border-l-2 border-lime-400"
+    },
+    "header": {
+      "layout": "Sticky top-0 z-50 h-16 border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-xl flex items-center justify-between px-6 md:px-8",
+      "search": "Relative w-64 md:w-96. Use Shadcn Input. bg-zinc-900 border-zinc-800 text-zinc-50 focus-visible:ring-1 focus-visible:ring-lime-400 rounded-full pl-10",
+      "actions": "Flex items-center gap-4. Bell icon with absolute top-0 right-0 w-2 h-2 rounded-full bg-lime-400. Avatar rounded-full ring-2 ring-zinc-800"
+    },
+    "business_status_banner": {
+      "layout": "w-full rounded-lg border border-emerald-500/20 bg-emerald-500/5 px-4 py-3 flex items-center justify-between",
+      "pulse_indicator": "relative flex h-3 w-3 mr-3. absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping. relative inline-flex rounded-full h-3 w-3 bg-emerald-500",
+      "text": "text-sm font-medium text-emerald-400 flex items-center"
+    },
+    "metric_cards": {
+      "layout": "bg-zinc-900/40 border border-zinc-800 rounded-xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:border-zinc-700 transition-all duration-300",
+      "header": "flex items-center justify-between mb-4",
+      "title": "text-sm font-medium text-zinc-400",
+      "icon": "text-zinc-500 w-5 h-5",
+      "value_area": "flex items-baseline gap-2",
+      "badge": "inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium bg-lime-400/10 text-lime-400",
+      "sparkline_mock": "h-10 mt-4 w-full bg-gradient-to-r from-transparent via-lime-400/20 to-transparent mask-image-linear-gradient"
+    },
+    "chart_section": {
+      "wrapper": "col-span-1 lg:col-span-2 bg-zinc-900/40 border border-zinc-800 rounded-xl p-6",
+      "header": "flex items-center justify-between mb-6",
+      "toggle_group": "flex bg-zinc-950 rounded-lg p-1 border border-zinc-800",
+      "toggle_btn_active": "bg-zinc-800 text-zinc-50 shadow-sm rounded-md px-3 py-1 text-xs font-medium",
+      "toggle_btn_default": "text-zinc-400 hover:text-zinc-50 rounded-md px-3 py-1 text-xs font-medium transition-colors",
+      "recharts_config": "ResponsiveContainer 100% height 300px. AreaChart. Defs linearGradient id='colorRevenue' lime-400. Area type='monotone' stroke='#A3E635' strokeWidth={2} fill='url(#colorRevenue)'. Custom tooltip with bg-zinc-950 border border-zinc-800 text-zinc-50."
+    },
+    "tables_and_lists": {
+      "wrapper": "bg-zinc-900/40 border border-zinc-800 rounded-xl p-0 overflow-hidden",
+      "header": "px-6 py-5 border-b border-zinc-800 flex justify-between items-center",
+      "table_row": "group flex items-center justify-between px-6 py-4 border-b border-zinc-800/50 hover:bg-zinc-800/30 transition-colors last:border-0",
+      "product_item": "flex items-center gap-4",
+      "product_image": "w-10 h-10 rounded-md object-cover border border-zinc-700"
+    }
+  },
+  "motion_and_interaction": {
+    "hover_states": "All interactive elements must shift text color to zinc-50. Cards lift slightly (-translate-y-0.5) and border color brightens (border-zinc-700).",
+    "pulse": "Status banner green dot must use Tailwind animate-ping for the outer ring.",
+    "transitions": "Use 'transition-all duration-200 ease-in-out' globally for buttons, links, and cards."
+  },
+  "icons_and_assets": {
+    "icon_library": "lucide-react",
+    "images": {
+      "user_avatar": {
+        "url": "https://images.pexels.com/photos/31869537/pexels-photo-31869537.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=150&w=150",
+        "description": "Professional female portrait on dark background, used for header profile."
+      },
+      "product_1": {
+        "url": "https://images.unsplash.com/photo-1624517542693-6f10f3c9dc40?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjd8MHwxfHNlYXJjaHwzfHxtaW5pbWFsaXN0JTIwcHJvZHVjdCUyMHBob3RvZ3JhcGh5JTIwZWNvbW1lcmNlfGVufDB8fHx8MTc4MjIzMjc0OXww&ixlib=rb-4.1.0&q=85",
+        "description": "Black iPhone top down, used in Top Products list"
+      },
+      "product_2": {
+        "url": "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjd8MHwxfHNlYXJjaHwxfHxtaW5pbWFsaXN0JTIwcHJvZHVjdCUyMHBob3RvZ3JhcGh5JTIwZWNvbW1lcmNlfGVufDB8fHx8MTc4MjIzMjc0OXww&ixlib=rb-4.1.0&q=85",
+        "description": "Minimalist bottles, used in Top Products list"
+      },
+      "product_3": {
+        "url": "https://images.unsplash.com/photo-1627542557169-5ed71c66ed85?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjd8MHwxfHNlYXJjaHw0fHxtaW5pbWFsaXN0JTIwcHJvZHVjdCUyMHBob3RvZ3JhcGh5JTIwZWNvbW1lcmNlfGVufDB8fHx8MTc4MjIzMjc0OXww&ixlib=rb-4.1.0&q=85",
+        "description": "White Samsung device minimalist, used in Top Products list"
+      }
+    }
+  },
+  "technical_rules": {
+    "testing": "All interactive and key informational elements MUST include a `data-testid` attribute in kebab-case format (e.g., data-testid='sidebar-dashboard-tab', data-testid='metric-card-revenue', data-testid='status-banner').",
+    "shadcn": "Use Shadcn components heavily customized to match the dark zinc + lime theme. Strip out the default Vercel look by overriding border and background utility classes.",
+    "files": "Target .js files instead of .tsx. Apply custom styling via Tailwind classes directly in the component files."
+  }
+}
